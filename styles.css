@@ -25,6 +25,10 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+html, body {
+    height: 100%;
+}
+
 /* ===== Cinematic Backgrounds ===== */
 .bg-video {
     position: fixed;
@@ -134,9 +138,9 @@ body {
 /* ===== Character Overlay ===== */
 .character-overlay {
     position: fixed;
-    left: 50%; bottom: -10vh;
+    left: 50%; bottom: -18vh;
     transform: translateX(-50%);
-    height: 90vh;
+    height: 105vh;
     z-index: 5;
     pointer-events: none;
     transition: transform 0.4s var(--transition);
@@ -153,6 +157,20 @@ body {
     animation: 
         levitate 4s ease-in-out infinite, 
         energy-pulse 1s ease-in-out infinite;
+    will-change: transform, filter;
+}
+
+.character-inline {
+    display: none;
+}
+
+.character-inline-img {
+    width: min(440px, 85vw);
+    height: auto;
+    filter: drop-shadow(0 10px 50px rgba(0,0,0,0.7));
+    animation:
+        levitate 8s ease-in-out infinite,
+        energy-pulse 4s ease-in-out infinite;
     will-change: transform, filter;
 }
 
@@ -455,43 +473,190 @@ body {
 }
 
 /* Responsive Adjustments */
-@media (max-width: 1024px) {
-    .header-title { font-size: 2rem; }
-    .character-overlay { height: 60vh; bottom: 0; }
-    .split-container { grid-template-columns: 1fr; padding-top: 2rem; gap: 4rem; }
-    
-    .bg-split-left, .bg-split-right { width: 100%; height: 50vh; position: fixed; }
-    .bg-split-left { top: 0; bottom: auto; border-bottom: 2px solid rgba(255,255,255,0.1); border-right: none; }
-    .bg-split-right { top: 50vh; bottom: 0; border-left: none; border-top: 2px solid rgba(255,255,255,0.1); }
-    .center-glow { height: 2px; width: 100%; top: 50vh; left: 0; transform: none; }
+@media (max-width: 900px) {
+    :root {
+        --mobile-header-h: 92px;
+    }
 
-    .side-left { justify-content: flex-start; padding-top: 100px; height: 50vh; align-items: center; }
-    .side-right { justify-content: flex-end; padding-bottom: 100px; height: 50vh; align-items: center; }
-    
-    .brand-logo-large { width: 200px; margin-bottom: 1rem; }
-    .logo-left, .logo-right { align-self: center; }
-    
-    .features-list { width: 100%; max-width: 500px; padding: 1.5rem; font-size: 0.9rem; }
-    .side-left .features-list, .side-right .features-list { align-self: center; border: 1px solid rgba(255,255,255,0.1); margin: 0; }
-    
-    .amazon-cta-box { align-self: center; }
-    .zegucom-cta-box { align-self: center; }
+    body {
+        overflow: auto;
+    }
 
-    .tagline-zg { text-align: center; font-size: 1.5rem; }
-    
-    .character-overlay { opacity: 0.4; pointer-events: none; z-index: 0; }
-    .extras-container { display: none; } /* Simplify for mobile */
+    .click-area {
+        display: none;
+    }
+
+    .main-header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        padding: 10px 12px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.25));
+        backdrop-filter: blur(10px);
+        pointer-events: none;
+    }
+
+    .header-title {
+        font-size: 1.15rem;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+        line-height: 1.15;
+    }
+
+    .header-subtitle {
+        font-size: 0.95rem;
+        line-height: 1.1;
+        color: rgba(255,255,255,0.85);
+    }
+
+    .header-subtitle img {
+        width: 82px;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .character-overlay {
+        display: none;
+    }
+
+    .character-inline {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 18px 0 6px;
+    }
+
+    .split-container {
+        max-width: none;
+        margin: 0;
+        padding: 12px 0 40px;
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+
+    .bg-split-left {
+        display: none;
+    }
+
+    .bg-split-right {
+        display: none;
+    }
+
+    .center-glow {
+        display: none;
+    }
+
+    .side-left,
+    .side-right {
+        padding: 18px 14px;
+        justify-content: flex-start;
+        align-items: center;
+        overflow: visible;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .side-left {
+        background: linear-gradient(135deg, rgba(0, 31, 63, 0.55) 0%, rgba(0, 8, 16, 0.7) 100%);
+    }
+
+    .side-right {
+        background: linear-gradient(135deg, rgba(58, 18, 0, 0.55) 0%, rgba(16, 5, 0, 0.7) 100%);
+    }
+
+    .brand-logo-large {
+        width: 150px;
+        max-width: 70vw;
+        margin-bottom: 10px;
+        align-self: center;
+    }
+
+    .tagline-zg {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+
+    .features-list {
+        width: 100%;
+        max-width: 420px;
+        padding: 14px;
+        border-radius: 14px;
+        margin: 0;
+    }
+
+    .feature-item {
+        font-size: 0.95rem;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .extras-container {
+        display: none;
+    }
+
+    .zegucom-cta-group,
+    .amazon-cta-box {
+        margin-top: 12px;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .btn-buy-now,
+    .btn-buy-now-zg {
+        font-size: 1.25rem;
+        padding: 0.95rem;
+        min-height: 48px;
+        touch-action: manipulation;
+    }
+
+    .fps-tagline {
+        position: fixed;
+        right: 12px;
+        bottom: 10px;
+        font-size: 0.85rem;
+    }
 }
 
-@media (max-width: 600px) {
-    .header-title { font-size: 1.5rem; flex-direction: column; gap: 5px; }
-    .bg-split-left { height: 45%; }
-    .bg-split-right { top: 45%; height: 55%; }
-    .center-glow { top: 45%; }
-    .side-left { height: 45vh; padding-top: 140px; }
-    .side-right { height: 55vh; padding-bottom: 60px; }
-    .btn-buy-now { font-size: 1.4rem; padding: 1rem; }
-    .character-overlay { display: none; }
+@media (max-width: 380px) {
+    :root {
+        --mobile-header-h: 102px;
+    }
+
+    .header-title {
+        font-size: 1.05rem;
+    }
+
+    .header-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .brand-logo-large {
+        width: 130px;
+    }
+
+    .features-list {
+        padding: 12px;
+    }
+
+    .feature-item {
+        font-size: 0.9rem;
+    }
+
+    .btn-buy-now,
+    .btn-buy-now-zg {
+        font-size: 1.15rem;
+        padding: 0.85rem;
+    }
 }
 
 @keyframes flicker {
