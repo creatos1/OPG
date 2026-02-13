@@ -84,7 +84,10 @@ function addTrackingListener(selector, collectionName, linkId) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  addTrackingListener('.panel--zegucom .panel-link', 'clicksZG', 'zegucom_panel');
-  addTrackingListener('.panel--amazon .panel-link', 'clicksAZ', 'amazon_panel');
-  addTrackingListener('.mini-cta', 'clicksWEB', 'opg_header_link');
+  // Ahora usamos las nuevas clases de botones
+  addTrackingListener('.btn-buy-now-zg', 'clicksZG', 'zegucom_panel'); // Zegucom CTA
+  addTrackingListener('.click-area-left', 'clicksZG', 'zegucom_background'); // Click en fondo Zegucom
+  
+  addTrackingListener('.btn-buy-now', 'clicksAZ', 'amazon_panel'); // Amazon CTA
+  addTrackingListener('.click-area-right', 'clicksAZ', 'amazon_background'); // Click en fondo Amazon
 });

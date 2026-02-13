@@ -1,147 +1,112 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPG | Elige tu tienda</title>
+  <!-- Fonts: Rajdhani (Gaming/Headers) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <!-- Background Video (opcional) -->
-  <!-- <video class="bg-video" autoplay muted loop playsinline>
-    <source src="bg.mp4" type="video/mp4" />
-  </video> -->
+  <!-- Background Video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="/src/vid/bg.mp4" type="video/mp4" />
+  </video>
 
-  <!-- Fallback overlay (si no hay video) -->
-  <div class="bg-overlay"></div>
+  <!-- Backgrounds (Overlays) -->
+  <div class="bg-split-left"></div>
+  <div class="bg-split-right"></div>
+  <div class="center-glow"></div>
 
-  <!-- Particles -->
-  <div class="particles" aria-hidden="true"></div>
+  <!-- Central Character -->
+  <div class="character-overlay">
+    <img src="/src/img/odin.png" alt="Character" class="character-img" onerror="this.src='https://placehold.co/400x800/png?text=Character+Image'"/>
+    <!-- Note: Replace URL with your actual character image (transparent PNG) -->
+  </div>
 
   <!-- Header -->
-  <header class="topbar">
-    <div class="brand">
-    <img class="logo" src="/src/img/opg.png" alt="Zegucom" style="width:30px;"/>
-      <span class="brand-name">OPG</span>
-      <span class="brand-sub">Over Power Gaming</span>
+  <header class="main-header">
+    <div class="header-title">
+      <span class="lightning-icon"></span>
+      ESTAMOS EN LOS MEJORES SITIOS.
     </div>
-
-    <div class="topbar-actions">
-      <a class="mini-cta" href="https://www.opg.lat/" target="_blank" rel="noopener">
-        Sitio oficial OPG (en desarrollo)
-      </a>
+    <div class="header-subtitle">
+      Compra  <img src="/src/img/opgfull.png" width="100" alt="OPG"> con <span class="text-cyan">total confianza.</span>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="split">
-      <!-- Amazon -->
-     
+  <!-- Main Split Layout -->
+  <main class="split-container">
+    
+    <!-- Left Side: Zegucom -->
+    <div class="side-left">
+        <!-- Invisible Click Area for Tracking -->
+        <a href="https://www.zegucom.com.mx/marcas/opg" class="click-area click-area-left panel-link" aria-label="Ir a Zegucom"></a>
 
-      <!-- Zegucom -->
-      <article class="panel panel--zegucom" role="link" aria-label="Ir a Zegucom">
-        <a class="panel-link" href="https://www.zegucom.com.mx/marcas/opg" target="_blank" rel="noopener">
-          <div class="panel-inner">
-            <div class="logo-wrap">
-              <img class="logo" src="/src/img/zg.png" alt="Zegucom" />
-              <span class="glow"></span>
+        <!-- Logo -->
+        <img src="/src/img/zg.png" alt="Zegucom" class="brand-logo-large logo-left">
+
+        <!-- Tagline -->
+        <div class="tagline-zg">
+            En Club <span class="text-red">zegucom</span> obtienes MAS
+        </div>
+
+        <!-- Features -->
+        <ul class="features-list">
+            <li class="feature-item"><span class="icon-check">✅</span> Membresía con <br>Valor de hasta <span class="highlight-green">$699.00</span></li>
+            <li class="feature-item"><span class="icon-check">✅</span> Precios competitivos</li>
+            <li class="feature-item"><span class="icon-check">✅</span> Opciones a plazos</li>
+            <li class="feature-item"><span class="icon-check">✅</span> Garantía y servicios exclusivos</li>
+            <li class="feature-item"><span class="icon-check">✅</span> Regalos por tu compra</li>
+                    <div class="extras-container">
+            <img src="/src/img/gifts.png" alt="Termo OPG" class="extra-img">
+            <div class="extra-text">
+                - Gorras<br>
+                - Termos
             </div>
-
-            <h2 class="panel-title">Compra en Zegucom</h2>
-            <p class="panel-desc">Beneficios, membresía y regalos por tu compra.</p>
-
-            <ul class="cards">
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Membresía con valor de hasta $699.00 MXN</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Precios competitivos</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Opciones a plazos</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Garantía y servicios exclusivos</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Regalos por tu compra</span>
-              </li>
-            </ul>
-
-            <div class="media-grid">
-              <figure class="media">
-                <img src="/src/img/club.png" alt="Membresía" />
-                <figcaption>Únete al Club Zegucom y disfruta beneficios exclusivos.</figcaption>
-              </figure>
-
-              <figure class="media">
-                <img src="/src/img/gifts.png" alt="Regalos" />
-                <figcaption>Obtén regalos con tu compra de PC gamer.</figcaption>
-              </figure>
-            </div>
-
-            <div class="panel-cta">
-                                <img src="/src/img/zgicon.png"style="width:30px;" alt="amazon" />
-              <span class="cta-pill">Entrar a Zegucom</span>
-              <span class="cta-arrow">→</span>
-            </div>
-          </div>
-        </a>
-      </article>
-            <div class="divider" aria-hidden="true"></div>
-       <article class="panel panel--amazon" role="link" aria-label="Ir a Amazon">
-        <a class="panel-link" href="https://www.amazon.com.mx/stores/OVERPOWERGAMING/page/1C0C942A-0F37-4505-85A2-71E081051308?lp_asin=B0G4SHCTB3&ref_=ast_bln" target="_blank" rel="noopener">
-          <div class="panel-inner">
-            <div class="logo-wrap">
-              <img class="logo" src="/src/img/az.png" alt="Amazon" />
-              <span class="glow"></span>
-            </div>
-
-            <h2 class="panel-title">Compra en Amazon</h2>
-            <p class="panel-desc">Rápido, confiable y con planes de pago.</p>
-
-            <ul class="cards">
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Distribuido por Amazon directo</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Garantía de satisfacción</span>
-              </li>
-              <li class="card">
-                <span class="icon">✅</span>
-                <span class="txt">Planes de pago</span>
-              </li>
-            </ul>
-
-            <div class="panel-cta">
-                <img src="/src/img/azicon.png"style="width:30px;" alt="amazon" />
+        </div>
+        </ul>
+        <div class="zegucom-cta-group">
+            <div class="-warranty-badge-zg">★★ WARRANTY</div>
+            <a href="https://www.amazon.com.mx/stores/OVERPOWERGAMING/page/1C0C942A-0F37-4505-85A2-71E081051308?lp_asin=B0G4SHCTB3&ref_=ast_bln" class="btn-buy-now-zg panel-link">
+                COMPRA AHORA
+            </a>
+        </div>
 
 
-              <span class="cta-pill">Entrar a Amazon</span>
-              <span class="cta-arrow">→</span>
-            </div>
-          </div>
-        </a>
-      </article>
+    </div>
 
-      <!-- Divider -->
+    <!-- Right Side: Amazon -->
+    <div class="side-right">
+        <!-- Invisible Click Area for Tracking -->
+        <a href="https://www.amazon.com.mx/stores/OVERPOWERGAMING/page/1C0C942A-0F37-4505-85A2-71E081051308?lp_asin=B0G4SHCTB3&ref_=ast_bln" class="click-area click-area-right panel-link" aria-label="Ir a Amazon"></a>
 
-    </section>
+        <!-- Logo -->
+        <img src="/src/img/az.png" alt="Amazon" class="brand-logo-large logo-right">
+
+        <img src="/src/img/odinpc.png" alt="Amazon" class="brand-logo-large logo-right" style="max-width:200px;">
+        <ul class="features-list" style="margin-top: auto;">
+            <li class="feature-item"><span class="icon-shield">🛡️</span> Distribuido por <br>Amazon directo</li>
+            <li class="feature-item"><span class="icon-shield">🛡️</span> Garantía de Satisfacción</li>
+            <li class="feature-item"><span class="icon-shield">🛡️</span> Planes de pagos</li>
+        </ul>
+
+        <!-- CTA -->
+        <div class="amazon-cta-box">
+            <div class="-warrantybadge">★★ WARRANTY</div>
+            <a href="https://www.amazon.com.mx/stores/OVERPOWERGAMING/page/1C0C942A-0F37-4505-85A2-71E081051308?lp_asin=B0G4SHCTB3&ref_=ast_bln" class="btn-buy-now panel-link">
+                COMPRA AHORA
+            </a>
+        </div>
+    </div>
+
+    <div class="fps-tagline">We don´t sell PCs, we sell FPS</div>
   </main>
 
-  <!-- Floating OPG button -->
-
-  <footer class="footer">
-    <span>© OPG - Over Power Gaming</span>
-  </footer>
-  <script type="module" src="/script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
